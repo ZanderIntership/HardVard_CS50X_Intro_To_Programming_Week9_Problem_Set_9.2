@@ -1,0 +1,9 @@
+{% extends "layout.html" %}
+
+{% block main %}
+<h2>Get Stock Quote</h2>
+<form action="/quote" method="post">
+    <input name="symbol" placeholder="Stock Symbol" type="text" required>
+    <button type="submit">Lookup</button>
+</form>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+
+{% block main %}
+<h2>Portfolio</h2>
+<table>
+    <tr><th>Symbol</th><th>Shares</th><th>Price</th><th>Total</th></tr>
+    {% for h in holdings %}
+    <tr>
+        <td>{{ h.symbol }}</td>
+        <td>{{ h.shares }}</td>
+        <td>{{ h.price|usd }}</td>
+        <td>{{ h.total|usd }}</td>
+    </tr>
+    {% endfor %}
+    <tr>
+        <td colspan="3"><strong>Cash</strong></td>
+        <td>{{ cash|usd }}</td>
+    </tr>
+    <tr>
+        <td colspan="3"><strong>Total Value</strong></td>
+        <td>{{ total|usd }}</td>
+    </tr>
+</table>
+{% endblock %}
